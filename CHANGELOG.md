@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.0.3 — 2026-12-01
+
 - **Free placement**: drop the island anywhere on the desktop; it snaps only when dropped near a screen edge. Also in
   *Settings → Appearance → Free*. A free island grows downwards and stays on screen when it expands.
 - Permission requests always show the full command; for Claude Code the title is its readable description.
