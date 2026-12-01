@@ -195,6 +195,7 @@ def _vsync():
 
 class SkerryWindow:
     MARGIN = 8
+    SNAP = 48          # CSS px: dropped closer than this to an edge = snap to it, otherwise free placement
 
     def __init__(self, title, settings):
         self.title = title
@@ -421,10 +422,17 @@ class SkerryWindow:
                 cx, cy = pt.x - dx + W // 2, pt.y - dy + H // 2
                 mon = _monitor_info(user32.MonitorFromPoint(POINT(cx, cy), 2))
                 L, T, R, B = mon["work"]
-                dist = {"top": cy - T, "bottom": B - cy, "left": cx - L, "right": R - cx}
-                edge = min(dist, key=dist.get)
-                offset = (cx - L) / max(1, R - L) if edge in ("top", "bottom") else (cy - T) / max(1, B - T)
-                offset = round(min(0.98, max(0.02, offset)), 4)
+                # snap only when the window was dropped near an edge; anywhere else it stays where it is
+                gap = {"top": pt.y - dy - T, "bottom": B - (pt.y - dy + H), "left": pt.x - dx - L, "right": R - (pt.x - dx + W)}
+                snap = round(self.SNAP * (mon.get("dpi") or 96) / 96)
+                if min(gap.values()) > snap:
+                    edge = "free"
+                    offset = [round((cx - L) / max(1, R - L), 4), round((pt.y - dy - T) / max(1, B - T), 4)]
+                else:
+                    dist = {"top": cy - T, "bottom": B - cy, "left": cx - L, "right": R - cx}
+                    edge = min(dist, key=dist.get)
+                    offset = (cx - L) / max(1, R - L) if edge in ("top", "bottom") else (cy - T) / max(1, B - T)
+                    offset = round(min(0.98, max(0.02, offset)), 4)
             finally:
                 self.dragging = False
             on_done(edge, offset, "" if mon["primary"] else mon["device"], mon.get("id", ""))

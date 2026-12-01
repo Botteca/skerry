@@ -350,7 +350,7 @@ class SkerryApp:
         else:
             values.update(monitor=monitor, monitor_id=monitor_id if monitor else "")
         self.settings.update(values)
-        self.log.info("Island snapped to edge %s (%.2f) %s", edge, offset, monitor or "primary")
+        self.log.info("Island snapped to edge %s (%s) %s", edge, offset, monitor or "primary")
 
     def open_settings(self):
         import webview

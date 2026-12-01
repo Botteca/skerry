@@ -89,6 +89,14 @@ def geometry(w, h, edge, offset, mon, scale, margin=8):
     else:
         L, T, R, B = 0, 0, 1920, 1080
     m = round(margin * scale)
+    if edge == "free":
+        # offset = [centre x, top y] as fractions of the work area; the pill grows downwards and stays on screen
+        fx, fy = offset if isinstance(offset, (list, tuple)) and len(offset) == 2 else (offset, 0.3)
+        x = round(L + min(1.0, max(0.0, float(fx))) * (R - L) - W / 2)
+        y = round(T + min(1.0, max(0.0, float(fy))) * (B - T))
+        return max(L + m, min(R - W - m, x)), max(T + m, min(B - H - m, y)), W, H
+    if isinstance(offset, (list, tuple)):
+        offset = offset[0] if offset else 0.5
     off = min(0.98, max(0.02, float(offset)))
     if edge in ("top", "bottom"):
         x = round(L + off * (R - L) - W / 2)

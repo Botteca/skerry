@@ -72,6 +72,7 @@
   .screen[data-e=bottom] .pill{left:calc(var(--o)*100% - 22px);top:calc(100% - 19px);width:44px;height:13px}
   .screen[data-e=left] .pill{top:calc(var(--o)*100% - 22px);left:6px;width:13px;height:44px}
   .screen[data-e=right] .pill{top:calc(var(--o)*100% - 22px);left:calc(100% - 19px);width:13px;height:44px}
+  .screen[data-e=free] .pill{left:calc(var(--o)*100% - 22px);top:calc(var(--oy)*(100% - 19px) + 6px);width:44px;height:13px}
   .edge .ctl{flex:1;display:flex;flex-direction:column;gap:12px}
   .hint{font-size:12px;color:var(--muted)}
   .msg{font-size:12px;color:var(--muted)}
@@ -172,7 +173,7 @@
     <div class="edge">
       <div class="screen" id="screen" data-e="top" style="--o:.5"><div class="pill"><i></i></div></div>
       <div class="ctl">
-        <div class="seg" data-seg="edge"><button data-v="top" data-i18n="look.top"></button><button data-v="bottom" data-i18n="look.bottom"></button><button data-v="left" data-i18n="look.left"></button><button data-v="right" data-i18n="look.right"></button></div>
+        <div class="seg" data-seg="edge"><button data-v="top" data-i18n="look.top"></button><button data-v="bottom" data-i18n="look.bottom"></button><button data-v="left" data-i18n="look.left"></button><button data-v="right" data-i18n="look.right"></button><button data-v="free" data-i18n="look.free"></button></div>
         <div style="display:flex;gap:10px;align-items:center"><button class="btn" id="center" data-i18n="look.center"></button><span class="hint" data-i18n="look.dragHint"></span></div>
       </div>
     </div>
@@ -558,7 +559,7 @@ function bind(){
     const b = e.target.closest('button'); if (b) save(seg.dataset.seg, b.dataset.v);
   }));
   $('accents').addEventListener('click', e => { const i = e.target.closest('i'); if (i) save('accent', i.dataset.c); });
-  $('center').onclick = () => save('offset', 0.5);
+  $('center').onclick = () => { const o = D.settings.offset; save('offset', Array.isArray(o) ? [0.5, o[1]] : 0.5); };
   $('lang-sel').onchange = e => save('language', e.target.value);
   $('mon-sel').onchange = async e => { await api().set_monitor(e.target.value); load(); };
   $('m365-btn').onclick = async () => { if (D.connectors.m365.status === 'ok') await api().connector_logout('m365'); else await api().connector_login('m365'); load(); };
@@ -777,7 +778,8 @@ async function load(){
   document.documentElement.style.setProperty('--accent', s.accent);
   $('ver').textContent = 'v' + D.version; $('ver3').textContent = t('info.version', {version: D.version});
   $('logdir').textContent = D.log_dir;
-  const sc = $('screen'); sc.dataset.e = s.edge; sc.style.setProperty('--o', Math.min(.9, Math.max(.1, s.offset ?? .5)));
+  const sc = $('screen'), o = Array.isArray(s.offset) ? s.offset : [s.offset ?? .5, .3]; sc.dataset.e = s.edge;
+  sc.style.setProperty('--o', Math.min(.9, Math.max(.1, o[0]))); sc.style.setProperty('--oy', Math.min(1, Math.max(0, o[1])));
   document.querySelectorAll('input[data-k]').forEach(el => {
     const v = el.dataset.k === 'autostart' ? D.autostart : get(s, el.dataset.k);
     if (el.type === 'checkbox') el.checked = !!v;
