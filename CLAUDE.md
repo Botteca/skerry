@@ -3,11 +3,11 @@
 ## What this is
 
 **Skerry** is a Windows 10/11 always-on-top "dynamic island": a small pill snapped to a
-screen edge that shows live Claude Code and Codex activity (current action, tasks, done/error), permission
+screen edge (or placed anywhere, `edge: "free"`) that shows live Claude Code and Codex activity (current action, tasks, done/error), permission
 requests to approve or deny, Now Playing media and volume, mic/camera in use, laptop and Bluetooth battery, a
 timer/Pomodoro, a file shelf, local token usage, and the next Microsoft 365 meeting.
 
-Stack: Python 3.11+ (dev venv runs 3.13), pywebview on WinForms/WebView2, a local Flask server on
+Stack: Python 3.11+ (dev venv runs 3.15), pywebview on WinForms/WebView2, a local Flask server on
 `127.0.0.1:47800`, UI in plain HTML/JS/CSS (`ui/`). Packaged with PyInstaller and Inno Setup.
 
 ## Module map

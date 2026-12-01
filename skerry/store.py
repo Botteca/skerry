@@ -64,7 +64,8 @@ def describe(tool, inp):
     if cmd is not None:
         if isinstance(cmd, list):
             cmd = " ".join(str(c) for c in cmd)
-        return TOOL_ICONS.get(tool, "⌨️"), short(cmd, 60), str(cmd)
+        # Claude Code sends a readable description with Bash: it becomes the title, the command stays the detail
+        return TOOL_ICONS.get(tool, "⌨️"), short(inp.get("description") or cmd, 60), str(cmd)
     if tool in ("Grep", "Glob"):
         return icon, Msg("action.search", pattern=short(inp.get("pattern", ""), 50)), str(inp.get("path") or "")
     if tool == "WebFetch":
@@ -333,6 +334,8 @@ class Store:
             log.info("Interactive tool (%s) %s: answered in the terminal", agent, tool)
             return {}
         icon, text, detail = describe(tool, payload.get("tool_input"))
+        ti = payload.get("tool_input")
+        is_cmd = isinstance(ti, dict) and ti.get("command", ti.get("cmd")) is not None   # UI always shows the full command
         pid = uuid.uuid4().hex[:12]
         suggestions = payload.get("permission_suggestions") or []
         cwd = str(payload.get("cwd") or "")
@@ -344,7 +347,7 @@ class Store:
                 return {"hookSpecificOutput": {"hookEventName": "PermissionRequest", "decision": {"behavior": "allow"}}}
             s.update(status="permission", icon=icon, action=text)
             entry = {"id": pid, "sid": s["sid"], "agent": agent, "project": s["project"], "tool": tool,
-                     "icon": icon, "text": text, "detail": short(detail, 400), "created": time.time(),
+                     "icon": icon, "text": text, "detail": short(detail, 400), "cmd": is_cmd, "created": time.time(),
                      "can_always": bool(suggestions), "_suggestions": suggestions,
                      "can_grant": safe, "_cwd": cwd,
                      "event": threading.Event(), "result": None}

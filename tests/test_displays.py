@@ -123,3 +123,12 @@ def test_set_monitor(monkeypatch):
     assert a.set_monitor("") and app.settings["monitor"] == ""
     assert [m["device"] for m in a._monitors()] == [LAPTOP["device"], DESK["device"]]
     assert a._monitors()[0]["scale"] == 1.5 and a._monitors()[1]["width"] == 2560
+
+
+def test_geometry_free_placement_grows_down_and_stays_on_screen():
+    x, y, w, h = displays.geometry(180, 34, "free", [0.5, 0.25], DESK, 1.0)
+    assert (x, y) == (1920 + 1280 - 90, 350)                # centre x, top y of the work area (above the taskbar)
+    x, y, *_ = displays.geometry(480, 400, "free", [1.0, 1.0], DESK, 1.0)
+    assert (x, y) == (4480 - 480 - 8, 1400 - 400 - 8)        # expanded near a corner: pushed back on screen
+    assert displays.geometry(180, 34, "free", 0.5, DESK, 1.0)[1] == round(0.3 * 1400)   # old numeric offset
+    assert displays.geometry(180, 34, "top", [0.5, 0.25], DESK, 1.0)[1] == 8           # back to an edge

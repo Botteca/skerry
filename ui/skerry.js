@@ -192,7 +192,7 @@ function vPermission(){
     <div class="hd">${lead(glyph(p.agent))}<b>${esc(p.project || AGENT[p.agent])}</b><span class="muted">· ${tx('perm.asks', {agent: AGENT[p.agent]})}</span>
       <span class="sp"></span>${more ? `<span class="chip">+${more}</span>` : ''}</div>
     <div class="title">${esc(p.icon)} ${esc(p.text)}</div>
-    ${p.detail && p.detail !== p.text ? `<div class="detail mono">${esc(p.detail)}</div>` : ''}
+    ${p.detail && (p.cmd || p.detail !== p.text) ? `<div class="detail mono">${esc(p.detail)}</div>` : ''}
     <div class="btns">${btns}</div></div>`};
 }
 function vAlert(a){

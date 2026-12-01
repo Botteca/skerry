@@ -93,7 +93,7 @@ def done_store(settings):
 def permission_snapshot(settings):
     st = Store(settings)
     payload = {"session_id": "demo-d", "cwd": "C:/rep/api-gateway", "tool_name": "Bash",
-               "tool_input": {"command": "npm run build && npm test -- --coverage"},
+               "tool_input": {"command": "npm run build && npm test -- --coverage", "description": "Build and run the tests with coverage"},
                "permission_suggestions": [{"type": "addRules", "behavior": "allow"}]}
     th = threading.Thread(target=st.request_permission, args=(payload, 10), daemon=True)
     th.start()

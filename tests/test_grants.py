@@ -48,3 +48,9 @@ def test_patches():
 
 def test_no_project_folder_means_no_rule():
     assert risky("Bash", {"command": "npm test"}, "")
+
+
+def test_command_title_uses_the_description_and_keeps_the_command_as_detail():
+    from skerry.store import describe
+    assert describe("Bash", {"command": "npm test", "description": "Run the tests"})[1:] == ("Run the tests", "npm test")
+    assert describe("shell", {"command": ["npm", "test"]})[1:] == ("npm test", "npm test")

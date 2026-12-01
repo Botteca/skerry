@@ -7,8 +7,8 @@ import threading
 from . import layout, paths
 
 DEFAULTS = {
-    "edge": "top",            # top | bottom | left | right
-    "offset": 0.5,            # position along the edge (0..1)
+    "edge": "top",            # top | bottom | left | right | free
+    "offset": 0.5,            # position along the edge (0..1); free: [centre x, top y] of the work area
     "monitor": "",            # "" = primary screen, "mouse" = screen with the pointer, else a device name
     "monitor_id": "",         # stable id of the chosen screen (survives docking / device renumbering)
     "language": "auto",       # auto (Windows display language) | en | it
