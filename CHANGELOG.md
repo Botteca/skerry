@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.0.4 — 2026-12-01
+
+- The expanded island now closes when you click anywhere else on the screen; clicking on the island no longer
+  closes it.
+
 ## 1.0.3 — 2026-12-01
 
 - **Free placement**: drop the island anywhere on the desktop; it snaps only when dropped near a screen edge. Also in
