@@ -568,8 +568,10 @@ document.addEventListener('click', e => {
   if (e.target.closest('input,textarea')) return;
   if (S.pending.length || (view && view.kind === 'onb')) return;
   if (view && view.done){ dismissedDone.add(view.done); tick(); return; }
-  expanded = !expanded; tick();
+  if (!expanded){ expanded = true; tick(); }   // a click opens; clicking elsewhere (blur below) closes
 });
+// click outside the island: the window loses focus
+window.addEventListener('blur', () => { if (expanded && !drag){ expanded = false; tick(); } });
 document.addEventListener('input', e => { if (e.target.dataset.live === 'vol') A().set_volume(e.target.value/100); else if (e.target === caseBox) live(); });
 
 document.addEventListener('wheel', e => {
